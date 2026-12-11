@@ -122,6 +122,15 @@ def 분석하고_출력하기(남김, 설정):
         print("전체 평균: %.1f %s" % (전체합 / len(남김), 단위))
     else:
         print("전체 평균: 분석할 행이 없습니다")
+        
+def 내보내기(묶음, 경로="결과.csv"):
+    """분류별 합계 · 건수 · 최댓값을 새 CSV 파일로 저장한다."""
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["분류", "합계", "건수", "최댓값"])
+        for 분류 in sorted(묶음, key=lambda k: -묶음[k][0]):
+            합계, 건수, 최대 = 묶음[분류]
+            쓰기.writerow([분류, 합계, 건수, 최대])
 
 def main():
     설정 = config.설정()
@@ -139,6 +148,9 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
+    내보내기(묶기(남김))
+    print()
+    print("분류별 결과를 결과.csv 로 저장했습니다")
 
 
 if __name__ == "__main__":
