@@ -9,7 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
-
+import sys
 import config
 
 
@@ -133,7 +133,15 @@ def 내보내기(묶음, 경로="결과.csv"):
             쓰기.writerow([분류, 합계, 건수, 최대])
 
 def main():
-    설정 = config.설정()
+    if len(sys.argv) >= 2:
+        이름 = sys.argv[1]           # python main.py 소비기록 → "소비기록"
+    else:
+        이름 = config.사용할_도메인   # 이름을 안 적으면 config.py 값을 쓴다
+    if 이름 not in config.DOMAINS:
+        print("알 수 없는 데이터 이름: %s" % 이름)
+        print("쓸 수 있는 이름: %s" % ", ".join(config.DOMAINS))
+        return
+    설정 = config.DOMAINS[이름]    
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
